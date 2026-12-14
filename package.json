@@ -1,0 +1,9 @@
+{
+  "name": "stakebond-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "genlayer-js": "2.0.0-rc.3" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
