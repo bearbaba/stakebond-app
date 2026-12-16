@@ -1,3 +1,7 @@
+/* Self-hosted display type (OFL): Fraunces for certificate serif, Inter for UI. */
+@font-face{font-family:"Fraunces";src:url("/fonts/fraunces-var.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("/fonts/fraunces-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("/fonts/inter-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 /* STAKEBOND — bond certificate design system.
    Classic-modern certificate: ivory paper, ink navy, brass rules, wax seal. */
 :root{
@@ -6,7 +10,7 @@
   --brass:#a8822c; --brass2:#c9a44a; --brass-line:#d8c690;
   --seal:#9e2b25; --seal2:#7c1f1a; --green:#1e6b4a; --green-bg:#e7f0e4;
   --line:#e2d9bf; --shadow:0 1px 2px rgba(27,35,56,.06),0 10px 30px -18px rgba(27,35,56,.35);
-  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  --serif:"Fraunces",Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua","Times New Roman",serif;
   --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
@@ -45,9 +49,9 @@ body{margin:0;font-family:var(--sans);color:var(--ink);
 main{flex:1;padding:34px 40px 44px;max-width:1180px;margin:0 auto;width:100%}
 #topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px;
   padding-bottom:18px;border-bottom:3px double var(--brass-line)}
-h1{margin:0;font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:.01em}
+h1{margin:0;font-family:var(--serif);font-weight:600;font-size:34px;letter-spacing:-.01em;font-optical-sizing:auto}
 #page-sub{color:var(--muted);margin:6px 0 0;font-family:var(--serif);font-style:italic;font-size:16px}
-h2{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.14;margin:0 0 16px}
+h2{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.12;letter-spacing:-.012em;font-optical-sizing:auto;font-variation-settings:"SOFT" 40,"WONK" 1;margin:0 0 16px}
 h3{margin:0 0 12px;font-family:var(--serif);font-weight:600;font-size:20px}
 p{line-height:1.6}
 .muted{color:var(--muted)}
@@ -88,15 +92,15 @@ button:disabled{opacity:.55;cursor:wait;transform:none}
 .cert-meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;padding-right:128px;padding-top:16px;
   border-top:1px solid var(--line);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 .cert-meta b{color:var(--ink);font-family:var(--serif);letter-spacing:.04em;text-transform:none;font-size:14px}
-.seal{position:absolute;right:44px;bottom:34px;width:104px;height:104px;border-radius:50%;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  color:#f6e3d8;text-align:center;transform:rotate(-9deg);pointer-events:none;
-  background:radial-gradient(circle at 36% 32%,#c0453c,#9e2b25 55%,#7c1f1a 100%);
-  box-shadow:0 6px 16px -6px rgba(124,31,26,.65),inset 0 0 0 3px rgba(246,227,216,.28),inset 0 0 0 7px rgba(124,31,26,.55)}
-.seal b{font-family:var(--serif);font-size:26px;letter-spacing:.08em;line-height:1}
-.seal span{font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;opacity:.9}
+.seal{position:absolute;right:38px;bottom:28px;width:118px;height:118px;transform:rotate(-9deg);pointer-events:none;
+  filter:drop-shadow(0 7px 10px rgba(124,31,26,.45))}
+.seal svg{width:100%;height:100%;display:block}
+.seal-ring-text{font-family:var(--sans);font-size:8.2px;font-weight:700;letter-spacing:2.6px;fill:#f6e3d8}
+.seal-mono{font-family:var(--serif);font-size:29px;font-weight:700;letter-spacing:.06em;fill:#f9ead9}
+.seal-sub{font-family:var(--sans);font-size:5.4px;font-weight:700;letter-spacing:1.4px;fill:rgba(246,227,216,.88)}
 
 /* ---------- stats: denominations ---------- */
+.stats-caption{display:flex;align-items:center;gap:9px;margin:0 2px 10px;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px;margin-bottom:18px}
 .stat{padding:20px 20px 16px;margin-bottom:0;text-align:left}
 .stat span{color:var(--faint);font-size:11px;letter-spacing:.16em;text-transform:uppercase;display:block;line-height:1.5}
@@ -162,6 +166,6 @@ footer{color:var(--faint);font-size:12.5px;margin-top:30px;padding-top:16px;
   main{padding:22px 18px 36px}
   .grid2{grid-template-columns:1fr}
   h2{font-size:31px}.hero{padding:32px 26px}
-  .seal{width:82px;height:82px;right:22px;bottom:22px;opacity:.92}.cert-meta{padding-right:0;padding-bottom:76px}
+  .seal{width:92px;height:92px;right:18px;bottom:18px;opacity:.96}.cert-meta{padding-right:0;padding-bottom:76px}
   .kv{grid-template-columns:130px 1fr}
 }

@@ -129,7 +129,7 @@ async function refresh() {
       ["Total returned", gen(stats.total_returned ?? stats.total_returned_wei ?? 0)],
     ];
     $("#live-stats").innerHTML = cards.map(([k, v]) =>
-      `<div class="card stat"><span>${esc(k)} · live on-chain</span><strong>${esc(v)}</strong></div>`).join("");
+      `<div class="card stat"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join("");
     $("#validator-cards").innerHTML = vals.map(validatorCard).join("");
     $("#conservation").innerHTML = vals.map((v) => {
       const bond = Number(BigInt(v.bond_wei)) / 1e18 || 1;
