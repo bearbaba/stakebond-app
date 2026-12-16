@@ -39,12 +39,20 @@
 
     <section class="view" id="view-overview">
       <div class="hero card">
+        <p class="eyebrow">Certificate of Validator Conduct Bond</p>
         <h2>Bond validator conduct.<br/>Let consensus judge the breach.</h2>
         <p>An operator seals staking rules, the exact bond and a defense window under a snapshot hash. The validator posts the bond in escrow. Any challenger disputes a breach by citing a verbatim rule clause with an evidence brief; validator LLMs re-derive the verdict from the same sealed record and settlement happens deterministically in the same transaction.</p>
         <div class="hero-actions">
           <button class="primary" data-goto="act">Try bond actions</button>
           <button data-goto="claims">See live verdicts</button>
         </div>
+        <div class="cert-meta">
+          <span>Issuer<br/><b>GenLayer Studionet</b></span>
+          <span>Denomination<br/><b>GEN, held in escrow</b></span>
+          <span>Settlement<br/><b>Same transaction as verdict</b></span>
+          <span>Conservation<br/><b>held + slashed + returned = bond</b></span>
+        </div>
+        <div class="seal" aria-hidden="true"><span>Sealed by</span><b>SB</b><span>Consensus</span></div>
       </div>
       <div class="stats" id="live-stats"><div class="card stat"><span>Reading contract…</span><strong>—</strong></div></div>
       <div class="grid2">
